@@ -1,6 +1,41 @@
 ﻿(() => {
 
 
+  const root = document.documentElement;
+  const themeKey = "kirill-portfolio-theme";
+  let theme = "light";
+  try { theme = localStorage.getItem(themeKey) === "dark" ? "dark" : "light"; } catch {}
+  root.dataset.theme = theme;
+  const updateThemeImages = () => {
+    document.querySelectorAll("img[data-dark-src]").forEach((image) => {
+      if (!image.dataset.lightSrc) image.dataset.lightSrc = image.getAttribute("src");
+      const source = theme === "dark" ? image.dataset.darkSrc : image.dataset.lightSrc;
+      if (image.getAttribute("src") !== source) image.setAttribute("src", source);
+    });
+  };
+  updateThemeImages();
+
+  const themeToggle = document.createElement("button");
+  themeToggle.className = "theme-toggle";
+  themeToggle.type = "button";
+  const renderThemeToggle = () => {
+    const action = theme === "dark" ? "светлую" : "тёмную";
+    themeToggle.setAttribute("aria-label", `Включить ${action} тему`);
+    themeToggle.title = `Включить ${action} тему`;
+    themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+    themeToggle.innerHTML = theme === "dark"
+      ? '<svg class="theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>'
+      : '<svg class="theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.8 8.8 0 0 1 8.6 3.8 8.8 8.8 0 1 0 20.2 15.4Z"/></svg>';
+  };
+  themeToggle.addEventListener("click", () => {
+    theme = theme === "dark" ? "light" : "dark";
+    root.dataset.theme = theme;
+    updateThemeImages();
+    renderThemeToggle();
+    try { localStorage.setItem(themeKey, theme); } catch {}
+  });
+  renderThemeToggle();
+
   const mount = document.querySelector("[data-site-nav]");
   if (!mount) return;
 
@@ -54,5 +89,5 @@
     nav.append(section);
   });
 
-  mount.replaceChildren(nav);
+  mount.replaceChildren(nav, themeToggle);
 })();
