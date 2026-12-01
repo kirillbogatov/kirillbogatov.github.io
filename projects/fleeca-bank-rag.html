@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fleeca Bank RAG — демостенд банковского ассистента с RAG: поиск по базе знаний, ответ с источниками, виджеты.">
+  <title>Fleeca Bank RAG — Кирилл Богатов</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site-nav.js" defer></script>
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="sidebar" data-site-nav></aside>
+    <main class="content">
+      <header class="project-header">
+        <h1>Fleeca Bank </h1>
+        <p class="project-lead">Демостенд банковского ассистента с RAG:<br> поиск по базе знаний, ответ с источниками, виджеты</p>
+      </header>
+      <div class="project-meta">
+        <div class="meta-item"><span class="meta-label">Роль</span><span class="meta-value">Идея, разработка</span></div>
+        <div class="meta-item"><span class="meta-label">Направление</span><span class="meta-value">Цифровой ассистент, RAG</span></div>
+		<div class="meta-item"><span class="meta-label">Тип проекта</span><span class="meta-value">Пет-проект</span></div>
+      </div>
+      <section class="project-section">
+        <h2>О проекте</h2>
+         <p>Fleeca – это банк серии игр GTA с сетью отделений по всему Сан-Андреасу. В данном проекте я решил представить, как могло бы выглядеть общение с чат-ботом этого банка. А заодно продемонстрировать свои навыки работы с RAG.</p>
+        <div class="project-gallery project-gallery--pair" aria-label="Фасад и интерьер отделения Fleeca Bank">
+          <div class="project-shot"><img src="../assets/services/fleeca-bank-exterior.jpg" alt="Фасад отделения Fleeca Bank в Лос-Сантосе" fetchpriority="high"></div>
+          <div class="project-shot"><img src="../assets/services/fleeca-bank-interior.jpg" alt="Интерьер отделения Fleeca Bank"></div>
+        </div>
+		<p>На стенде можно задавать вопросы на естественном языке. В ответ чат-бот сгенерирует ответ на основании базы знаний или покажет интерактивный виджет.</p>
+		<p>На отдельных вкладках можно посмотреть исходные статьи и разбивку на чанки, а также golden set, который использовался для тестирования качества.</p>
+	  </section>
+     
+	 <section class="project-section project-demo fleeca-demo" aria-labelledby="fleeca-bank-rag-demo-title">
+        <h2 id="fleeca-bank-rag-demo-title">Live-демо</h2>
+		<div class="project-demo-frame" role="region" aria-label="Демостенд Fleeca Bank RAG" tabindex="0">
+          <iframe src="https://fleeca-bank-psi.vercel.app/" title="Интерактивное демо Fleeca Bank RAG" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+		<p><br>Если стенд отображается мелко, откройте его <a href="https://fleeca-bank-psi.vercel.app/" target="_blank" rel="noopener noreferrer">в отдельной вкладке</a>.</p>	 
+      </section>
+	  
+ 
+	  <section class="project-section">
+        <h2>Архитектура</h2>
+        <p>Ассистент связывает запрос с темой диалога, ищет подходящие фрагменты, собирает контекст и формирует ответ со ссылкой на источник или виджетом.</p>
+        <ol>
+          <li><strong>Подготовка запроса.</strong> Нормализация формулировки и учёт контекста диалога.</li>
+          <li><strong>Поиск.</strong> Ранжирование до 20 кандидатов; фильтры по продукту и типу фрагмента.</li>
+          <li><strong>Сборка контекста.</strong> Отбор до шести связанных фрагментов одного раздела.</li>
+          <li><strong>Ответ и проверка.</strong> Структурированные утверждения с цитатами; сервер проверяет источник и числа.</li>
+        </ol>
+      </section>
+
+      <section class="project-section">
+        <h2>Реализация</h2>
+        <ul>
+          <li><strong>Корпус:</strong> 36 Markdown-статей, YAML-метаданные, 131 смысловой фрагмент; таблицы и списки не разрываются.</li>
+          <li><strong>Ретривер:</strong> По умолчанию используется лексический поиск на основе BM25. На тестовой выборке он показал наибольшую полноту поиска ожидаемых статей в top‑5 (56 из 56) и минимальную задержку. Поиск ранжирует документы по совпадению нормализованных токенов + словарь синонимов. Для локальных экспериментов доступен гибридный поиск: он объединяет результаты BM25 и dense‑поиска. Реранкер можно подключить отдельно.</li>
+          <li><strong>Генерация:</strong> Qwen 3.8-flash или локальные модели Ollama. Если модель недоступна, вместо генерации выдается выдержка из базы знаний.</li>
+          <li><strong>Стенд:</strong> Python, FastAPI и HTML/CSS/JavaScript; трассировка доставляется через Server-Sent Events (SSE). Кредитные и депозитные расчёты выполняют отдельные виджеты.</li>
+        </ul>
+      </section>
+
+      <section class="project-section">
+        <h2>Оценка поиска</h2>
+        <p>В тестировании участвовало несколько подходов к поиску: лексический, семантический, гибрид, гибрид + реранкер. Поиск оценивался по Golden Set из 73 сценариев(можно посмотреть на стенде).</p>
+		<p>Краткие итоги: </p>
+         <ul>
+          <li>Лексический поиск показывает лучший результат при поиске документов в рамках данного корпуса.</li>
+          <li>Добавление реранкера улучшает результат на уровне фрагментов, но добавляет целых 7 секунд задержки.</li>
+        </ul>
+		<p>Подробности см. ниже.</p>		
+		<details class="retrieval-report">
+          <summary>Методика и цифры</summary>
+          <div class="retrieval-report-body">
+            <h3>Методика</h3>
+			<p>Каждый вариант поиска оценивался по следующим метрикам:</p>
+			<ul>
+				<li>Recall@5 — измеряет долю найденных эталонных документов;</li>
+				<li>MRR@5 — позицию первого релевантного результата; </li>
+				<li>NDCG@5 — порядок всех релевантных результатов;</li> 
+				<li>Recall разделов@5 — попадание на уровне фрагментов;</li>
+				<li>Медиана и p95 — показывают задержку поиска без генерации.</li>
+			</ul>
+            <p>Семантические профили использовали локальный Ollama (техническое ограничение). </p>
+			<p>Реранкер BGE-Reranker-v2-M3 INT8 ONNX также запускался на CPU. </p>
+            </div>
+			<h3>Сводные результаты</h3>
+            <div class="retrieval-comparison" role="region" aria-label="Сводные метрики поиска по профилям" tabindex="0">
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Профиль</th>
+                    <th scope="col">Нужные документы в топ-5</th>
+                    <th scope="col">Нужные документы в контексте</th>
+                    <th scope="col">Recall@5</th>
+                    <th scope="col">MRR@5</th>
+                    <th scope="col">NDCG@5</th>
+                    <th scope="col">Recall разделов@5</th>
+                    <th scope="col">Медиана / p95</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Лексический BM25</th>
+                    <td>56/56</td><td>54/56</td><td>1,000</td><td>0,863</td><td>0,892</td><td>0,742</td><td>2.6 / 6.72 мс</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Семантический BGE-M3</th>
+                    <td>53/56</td><td>53/56</td><td>0,955</td><td>0,863</td><td>0,880</td><td>0,667</td><td>222.16 / 266.47 мс</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Гибрид BGE-M3 + RRF</th>
+                    <td>54/56</td><td>54/56</td><td>0,973</td><td>0,863</td><td>0,886</td><td>0,667</td><td>222.21 / 258.84 мс</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Гибрид + BGE reranker INT8</th>
+                    <td>55/56</td><td>55/56</td><td>0,982</td><td>0,918</td><td>0,931</td><td>0,892</td><td>7,62 / 11,15 с</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Семантический Qwen3-Embedding 0.6B</th>
+                    <td>52/56</td><td>53/56</td><td>0,946</td><td>0,892</td><td>0,892</td><td>0,658</td><td>333,71 / 555,94 мс</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Гибрид Qwen3-Embedding 0.6B + RRF</th>
+                    <td>55/56</td><td>54/56</td><td>0,982</td><td>0,893</td><td>0,906</td><td>0,792</td><td>354,86 / 536,58 мс</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+           </div>
+        </details>
+      </section>
+
+    </main>
+  </div>
+</body>
+</html>

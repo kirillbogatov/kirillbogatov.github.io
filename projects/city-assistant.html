@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Голосовой ассистент для взаимодействия с городскими службами.">
+  <title>Городской помощник — Кирилл Богатов</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site-nav.js" defer></script>
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="sidebar" data-site-nav></aside>
+    <main class="content">
+      <header class="project-header">
+        <h1>Городской помощник</h1>
+        <p class="project-lead">Голосовой ассистент для взаимодействия с городскими службами.</p>
+      </header>
+      <div class="project-meta">
+        <div class="meta-item"><span class="meta-label">Тип проекта</span><span class="meta-value">Цифровой ассистент</span></div>
+      </div>
+      <section class="project-section">
+        <h2>О проекте</h2>
+        <p>Название проекта изменено в связи с NDA.</p>
+      </section>
+      <section class="project-section">
+        <h2>Мои задачи</h2>
+        <p>Проектировал голосовые сценарии для пяти задач.</p>
+        <ul>
+          <li>Просмотр счетов за ЖКУ</li>
+          <li>Передача показаний счётчиков</li>
+          <li>Просмотр графика отключения воды</li>
+          <li>Просмотр автомобильных штрафов</li>
+          <li>Запись к врачу</li>
+        </ul>
+      </section>
+      <section class="project-section">
+        <h2>Вызовы</h2>
+        <h3>Передача показаний счётчиков</h3>
+        <p>У пользователя могло быть несколько квартир, в каждой из которых стояла одна или несколько пар счётчиков горячей и холодной воды. В запросе «Вода — 1325» неясно, о горячей или холодной воде идёт речь. В запросе «Передай показания — 1325 и 3956» не указаны ни квартира, ни счётчики.</p>
+        <p>Мы реализовали механизм, который сравнивал новые показания с предыдущими и по величине изменения определял наиболее вероятный счётчик для каждого значения.</p>
+      </section>
+      <section class="project-section">
+        <h2>Дополнительно</h2>
+        <p>По мере усложнения сценариев в классических блок-схемах становилось трудно ориентироваться. Я перешёл на язык ДРАКОН, чтобы нагляднее описывать ветвления и упорядочить схемы. Подход быстро прижился, и команда стала использовать его в других проектах.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

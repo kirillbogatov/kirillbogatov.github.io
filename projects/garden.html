@@ -1,0 +1,69 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Инструмент для хранения рабочего контекста и упорядочивания хаоса в работе тимлида.">
+  <title>Garden — Кирилл Богатов</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site-nav.js" defer></script>
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="sidebar" data-site-nav></aside>
+    <main class="content">
+      <header class="project-header">
+        <h1>Garden</h1>
+        <p class="project-lead">Командный центр тимлида</p>
+      </header>
+      <div class="project-meta">
+        <div class="meta-item"><span class="meta-label">Роль</span><span class="meta-value">Идея, разработка</span></div>
+        <div class="meta-item"><span class="meta-label">Направление</span><span class="meta-value">Веб-сервисы</span></div>
+		<div class="meta-item"><span class="meta-label">Тип проекта</span><span class="meta-value">Пет-проект</span></div>
+      </div>
+      <section class="project-section"><h2>О проекте</h2>
+	  <p>Когда я стал тимлидом, количество контекста вокруг меня резко увеличилось: загрузка команды, встречи, задачи, развитие людей и отдела, проблемы на проектах. Изначально я хранил всю информацию в Obsidian и Google Таблицах, но это было неудобно. Кроме того, постоянное переключение между контекстами быстро истощало внимание и способствовало накоплению стресс. </p>
+	  <p>Пообщавшись с другими тимлидами, я понял, что проблема эта весьма распространенная. Поэтому я решил создать сервис, который с одной стороны помогал бы организовывать весь рабочий контекст, а с другой — снижал бы уровень напряженности.</p>
+	  <p>Проект я назвал Garden — спокойное пространство для наблюдений и созидательного труда.</p>
+      </section>   
+      <section class="project-section"><h2>Возможности сервиса</h2>
+	  <ul>
+		<li><b>Журнал:</b> быстрая фиксация наблюдений о сотрудниках и проектах</li>	  
+		<li><b>Встречи:</b>автоматическое планирование PR/1:1, фиксация итогов</li>
+		<li><b>Задачи:</b> таск-менеджер, план выполнения, заметки, файлы</li>
+		<li><b>Планирование:</b> еженедельный обзор, управление загрузкой, глобальные цели</li>
+		<li><b>Процессы:</b> анализ проблем и вариантов решения</li>
+		<li><b>Мастерская:</b> хранение пет-проектов и инициатив команды</li>
+		</ul>
+      </section>   
+	  <section class="project-section project-demo" aria-labelledby="garden-demo-title">
+        <h2 id="garden-demo-title">Live-демо</h2>
+        <div class="project-demo-frame"><iframe data-src="https://kirillbogatov.github.io/garden-team-center/" title="Интерактивное демо Garden" loading="lazy" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <script>
+          const gardenDemo = document.querySelector(".project-demo-frame iframe");
+          if (gardenDemo && "IntersectionObserver" in window) {
+            const gardenDemoObserver = new IntersectionObserver(([entry]) => {
+              if (entry.isIntersecting) {
+                gardenDemo.src = gardenDemo.dataset.src;
+                gardenDemoObserver.disconnect();
+              }
+            });
+            gardenDemoObserver.observe(gardenDemo);
+          } else if (gardenDemo) {
+            gardenDemo.src = gardenDemo.dataset.src;
+          }
+        </script>
+        <p class="project-demo-link">Если демо отображается мелко, откройте его <a href="https://kirillbogatov.github.io/garden-team-center/" target="_blank" rel="noopener noreferrer">в отдельной вкладке</a>.</p>
+      </section>
+	  <section class="project-section"><h2>Технические детали</h2>
+	  <ul>
+		<li><b>Frontend:</b> React 19, React Router, Radix UI, Tailwind CSS и Vite.</li>
+		<li><b>Backend:</b> Express API, SQLite. В браузерном демо серверная логика заменена мини-роутером, данные сохраняются в IndexedDB.</li>
+	  </ul>
+	  <p>Разработку вёл с помощью ChatGPT в VS Code, ипользуя spec-driven подход.</p>
+	  </section>
+    </main>
+  </div>
+</body>
+</html>

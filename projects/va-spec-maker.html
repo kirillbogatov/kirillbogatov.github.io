@@ -1,0 +1,59 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Инструмент для проектирования сценариев цифровых ассистентов и генерации спецификаций.">
+  <title>VA Spec Maker — Кирилл Богатов</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site-nav.js" defer></script>
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="sidebar" data-site-nav></aside>
+    <main class="content">
+      <header class="project-header">
+        <h1>VA Spec Maker</h1>
+        <p class="project-lead">Проектировщик сценариев цифровых ассистентов</p>
+      </header>
+      <div class="project-meta">
+        <div class="meta-item"><span class="meta-label">Роль</span><span class="meta-value">Идея, разработка</span></div>
+        <div class="meta-item"><span class="meta-label">Направление</span><span class="meta-value">Веб-сервисы</span></div>
+		<div class="meta-item"><span class="meta-label">Тип проекта</span><span class="meta-value">Пет-проект</span></div>
+      </div>
+      <section class="project-section"><h2>О проекте</h2>
+	  <p>На одном из проектов я столкнулся с необходимостью унификации большого количества англоязычных спецификаций. Делать это вручную тяжело — разные люди используют разные термины, связанные документы редактируются, правки разносятся по десяткам веток. </p>
+	  <p>Помимо спецификаций на проекте также использовались блок-схемы, поэтому каждое мелкое изменение требовало внесения правок сразу в несколько источников истины.</p>
+	  <p>Использование AI помогало решить проблемы точечно, но не предлагало системного решения. Поэтому я решил создать сервис, в котором сценарии сразу бы описывались в едином формате, а схемы были бы источником данных для генерации спецификаций, а не отдельным артефактом.</p>
+	  
+      </section>
+	  <section class="project-section"><h2>Возможности сервиса</h2>
+	  <ul>
+	  <li>Централизованное хранение объектов: интенты, сущности, ключевые слова. Каждый элемент можно быстро найти поиском и отследить его связь со сценариями</li>
+	  <li>Несколько форматов заведения интентов: через паттерны (rule-based), тренировочные фразы, ключевые слова, гибридный подход</li>
+	  <li>Автоматическое преобразование фраз на естественном языке в набор ключей. Пишешь «включи мне, пожалуйста, лампочку», а сервис преобразует это в 'ON', 'LIGHT'</li>
+	  <li>Визуальное редактирование логики переходов между состояниями. Рисуем схему, а она сама превращается в таблицу для документа.</li>	  
+	  <li>Версионирование сценариев с возможностью сравнения изменений</li>	  
+	  <li>Контроль изменений связанных элементов. Если где-то изменилось значение сущности, сервис отметит сценарии, которые это изменение может затронуть.</li>
+	  <li>Шаблоны для типовых сценариев вроде «включить/выключить».</li>	  
+	  <li>Экспорт и импорт данных для синхронизации с командой разработки.</li>
+	  </ul>
+	  </section>
+	  
+      <section class="project-section project-demo" aria-labelledby="va-spec-maker-demo-title">
+        <h2 id="va-spec-maker-demo-title">Live-демо</h2>
+        <div class="project-demo-frame"><iframe src="https://kirillbogatov.github.io/va-spec-maker/" title="Интерактивное демо VA Spec Maker" loading="lazy" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <p class="project-demo-link">Если демо отображается мелко, откройте его <a href="https://kirillbogatov.github.io/va-spec-maker/" target="_blank" rel="noopener noreferrer">в отдельной вкладке</a>.</p>
+      </section>
+	  <section class="project-section"><h2>Технические детали</h2>
+	  <ul>
+		<li><b>Frontend:</b> React, TypeScript, Vite и Tailwind CSS.</li>
+		<li><b>Backend:</b> Express API, SQLite. В браузерном демо серверная логика заменена мини-роутером, данные сохраняются в IndexedDB.</li>
+	  </ul>
+	  <p>Разработку вёл с помощью Claude Code, ипользуя spec-driven подход.</p>
+	  </section>	  
+    </main>
+  </div>
+</body>
+</html>

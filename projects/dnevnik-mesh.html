@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Полезный школьный навык для Алисы">
+  <title>Дневник МЭШ — Кирилл Богатов</title>
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../styles.css">
+  <script src="../site-nav.js" defer></script>
+</head>
+<body>
+  <div class="page-layout">
+    <aside class="sidebar" data-site-nav></aside>
+    <main class="content">
+      <header class="project-header">
+        <h1>Дневник МЭШ</h1>
+        <p class="project-lead">Полезный навык для умных колонок</p>
+      </header>
+      <div class="project-meta">
+        <div class="meta-item"><span class="meta-label">Роль</span><span class="meta-value">VUI-дизайнер</span></div>
+        <div class="meta-item"><span class="meta-label">Направление</span><span class="meta-value">Навыки Алисы</span></div>
+        <div class="meta-item"><span class="meta-label">Тип проекта</span><span class="meta-value">Коммерческий</span></div>
+      </div>
+      <section class="project-section">
+        <h2>О проекте</h2>
+        <p>У сервиса «Дневник МЭШ» был навык для Алисы, но он умел только озвучивать расписание и называть количество предметов с домашним заданием. Моей задачей было превратить этот навык в полноценного школьного помощника.</p>
+      </section>
+     <section class="project-section"><h2>Результаты</h2><ul>
+	 <li>Реализовано 20+ полноценных сценариев: домашние задания, расписание, оценки (текущие, средние и итоговые), посещаемость, контрольные, опоздания, баланс карты, справки и т.д.</li>
+	 <li>Внедрен механизм выборочного сохранения контекста при переходе между сценариями: навык понимает, когда нужно запоминать предмет или дату, а когда - нет.</li>	 
+	 <li>Добавлена игровая механика для поддержания интереса к учебе. </li>
+	 <li>Создан быстрый сценарий для родителей: на вопрос «Как дела в школе?» Алиса выдаёт краткую сводку.</li>
+	 <li>Упрощен процесс авторизации в навыке. Процент успешного прохождения сценария увеличился на 17%.</li>
+	 <li>Процент неучтённых запросов (no match) снизился на 30% за первый год.</li></ul></section>
+      
+	  <section class="project-section">
+        <h2>Как изменились ответы</h2>
+        <div class="comparison-grid">
+          <article class="comparison-card">
+            <div class="comparison-columns">
+              <div class="comparison-column">
+                <h4>Было</h4>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">👤:&nbsp;</span><strong>Домашка на завтра</strong></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">🤖:&nbsp;</span><span>Одно задание на 18 февраля. Подробности в приложении.</span></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">👤:&nbsp;</span><strong>А назови оценки</strong></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">🤖:&nbsp;</span><span>3 оценки с 6 по 12 февраля. География: оценка 5. Физика: оценка 3. Физика: оценка 4.</span></p>
+              </div>
+              <div class="comparison-column">
+                <h4>Стало</h4>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">👤:&nbsp;</span><strong>Домашка на завтра</strong></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">🤖:&nbsp;</span><span>На завтра задали всего один предмет — алгебру. Вот само задание: №235, 256.</span></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">👤:&nbsp;</span><strong>А назови оценки</strong></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">🤖:&nbsp;</span><span>Оценки за эту неделю: география — пятёрка. Физика — одна тройка и одна четвёрка.</span></p>
+              </div>
+            </div>
+          </article>
+          
+		  <p>Мы также сравнили ответы нашего навыка с навыком «Дневник МЭШ» для голосового помощника Маруся:</p>
+          <article class="comparison-card">
+            <div class="comparison-columns">
+              <div class="comparison-column">
+                <h4>Маруся</h4>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">👤:&nbsp;</span><strong>Домашка на завтра</strong></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">🤖:&nbsp;</span><span>Назовите, пожалуйста, имя ребёнка, чьё домашнее задание вас интересует: Соня Макарова, Алексей Макаров.</span></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">👤:&nbsp;</span><strong>Соня</strong></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">🤖:&nbsp;</span><span>Домашнее задание на 2 октября звучит так: алгебра — №235, 356.</span></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">👤:&nbsp;</span><strong>А назови оценки</strong></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">🤖:&nbsp;</span><span>Назовите, пожалуйста, имя ребёнка, чьи оценки вас интересуют: Соня Макарова, Алексей Макаров.</span></p>
+              </div>
+              <div class="comparison-column">
+                <h4>Наш навык</h4>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">👤:&nbsp;</span><strong>Домашка на завтра</strong></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">🤖:&nbsp;</span><span>Для кого посмотреть задание?</span></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">👤:&nbsp;</span><strong>Для Сони</strong></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">🤖:&nbsp;</span><span>На завтра задали всего один предмет — алгебру. Вот само задание: №235, 256.</span></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">👤:&nbsp;</span><strong>А назови оценки</strong></p>
+                <p class="dialogue-line"><span class="dialogue-speaker" aria-hidden="true">🤖:&nbsp;</span><span>Оценки Сони за эту неделю: география — пятёрка. Физика — одна тройка и одна четвёрка.</span></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+	  
+      <section class="project-section">
+        <h2>Вызовы</h2>
+        <p>Самым сложным было научить навык правильно озвучивать домашние задания. Описывая задание текстом, учителя часто используют списки, диапазоны и сокращения. Кроме того, часть заданий может быть уже выполнена учеником ранее.</p>
+		<p>Помимо сокращений, возникают проблемы с темпом и интонированием: Алиса торопится, из-за чего трудно отличить одно задание от другого. Например, № 1.2.4 от № 1, 2-4.
+		<p>Ещё одна проблема проблема - это высокая когнитивная нагрузка при озвучивании заданий по несколькими предметам. В идеале на вопрос «Покажи задание на завтра» достаточно перечислить список предметов с заданиями, а затем предложить узнать задание по конкретному предмету. Вот только пользователь в ответ на это может сказать «Расскажи по всем».</p>
+		<p>Что мы сделали:</p>
+		<ul>
+			<li>Завели справочник сокращений</li>
+			<li>Добавили дополнительные паузы в TTS, чтобы отделить друг от друга части заданий.</li>
+			<li>Если пользователь просит показать задания по всем предметам - бъем ответ попредметно, предварительно сохраняя список озвученных/неозвученных заданий в кэш.</li>			
+		</ul>		
+        <div class="comparison-grid">
+          <article class="comparison-card">
+            <div class="comparison-columns">
+              <div class="comparison-column">
+                <h4>Как записано в журнале</h4>
+                <p>Биология: 1. ур. 5.2.1.; 2. письм. №1,2,4(а,б), РТ стр. 12–16.</p>
+                <p>Руссий язык: №234, 245.</p>
+              </div>
+              <div class="comparison-column">
+                <h4>Как озвучит Алиса</h4>
+				<p>Задание по математике:(пауза 200 мс)</p>
+                <p>Часть первая: (пауза 200 мс) упражнение номер пять — точка — два — точка — один. Уже выполнено. (пауза 200 мс)</p> 
+				<p>Часть вторая: (пауза 200 мс) Письменно номера 1, 2, 4 — а, б. Рабочая тетрадь: страницы 12 тире 16. (пауза 200 мс)</p>
+				<p>Готовы продолжить?</p>
+              </div>
+            </div>
+          </article>
+        </div>
+		<p>Мой любимый комментарий от пользователя по этому поводу: «Прикинь, мам, она реально рассказывает!»</p>
+	  </section>
+		
+      <section class="project-section project-section--last">
+        <h2>А что там за игровая механика?</h2>
+        <p>Игровой сценарий называется «Пари» — это своего рода сделка между учеником и Алисой.</p>
+		<p>Вот как это работает:</p>
+		<ul>
+		<li>Пользователь говорит: «Алиса, давай поспорим» (на оценки или контрольную)</li>
+		<li>Алиса уточняет условия спора. Например, можно поспорить, что пользователь закончит неделю без двоек и троек.</li>
+		<li>При выполнении условий спора пользователь получает в качестве награды виртуальный артефакт в свою коллекцию.</li>		
+		</ul>
+		<article class="artifact-card">
+		  <h3>Примеры артефактов</h3>
+		  <ul class="artifact-grid">
+		    <li class="artifact-item"><span class="artifact-emoji" aria-hidden="true">🌲</span><div><h4>Амулет «Лес рук»</h4><p>Защищает от нежелательных вызовов к доске</p></div></li>
+	    <li class="artifact-item"><span class="artifact-emoji" aria-hidden="true">👒</span><div><h4>Шляпа Тома Сойера</h4><p>Пробуждает интерес к внеклассному чтению. Вперёд, к приключениям!</p></div></li>
+		    <li class="artifact-item"><span class="artifact-emoji" aria-hidden="true">🏷️</span><div><h4>Брелок постоянства</h4><p>Увеличивает шанс получить нескольких хороших оценок подряд</p></div></li>
+		    <li class="artifact-item"><span class="artifact-emoji" aria-hidden="true">✋</span><div><h4>Статуэтка поднятой руки</h4><p>Увеличивает шанс отправиться к доске. Если поднять руку, разумеется</p></div></li>
+		    <li class="artifact-item"><span class="artifact-emoji" aria-hidden="true">🧘</span><div><h4>Амулет целостности</h4><p>Повышает вероятность не забыть дома сменку. И голову!</p></div></li>
+		    <li class="artifact-item"><span class="artifact-emoji" aria-hidden="true">🎱</span><div><h4>Волшебный округлитель</h4><p>Увеличивает шанс получить красивый ответ в задаче</p></div></li>
+	    <li class="artifact-item"><span class="artifact-emoji" aria-hidden="true">📎</span><div><h4>Надежная скрепка</h4><p>Приносит удачу и помогает закреплять новые знания</p></div></li>
+		    <li class="artifact-item"><span class="artifact-emoji" aria-hidden="true">💰</span><div><h4>Мешочек бесконечных запятых</h4><p>Помогает правильно расставлять запятые в предложениях</p></div></li>
+		  </ul>
+		</article>
+	  </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,11 +1,13 @@
 @echo off
+setlocal
 cd /d "%~dp0"
 
-set PORT=8000
+if not defined ITSASHA_COPY_PORT set "ITSASHA_COPY_PORT=8010"
+set "PORT=%ITSASHA_COPY_PORT%"
 
 where python >nul 2>nul
 if %errorlevel%==0 (
-  set PY=python
+  set "PY=python"
 ) else (
   where py >nul 2>nul
   if errorlevel 1 (
@@ -13,10 +15,11 @@ if %errorlevel%==0 (
     pause
     exit /b 1
   )
-  set PY=py
+  set "PY=py"
 )
 
-echo Site: http://localhost:%PORT%/
+echo Portfolio: http://localhost:%PORT%/
 echo Press Ctrl+C to stop the server.
-start "" "http://localhost:%PORT%/"
-%PY% -m http.server %PORT%
+if not "%OPEN_BROWSER%"=="0" start "" "http://localhost:%PORT%/"
+"%PY%" -m http.server %PORT% --bind 127.0.0.1
+

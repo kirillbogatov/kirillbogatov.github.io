@@ -1,29 +1,196 @@
 <!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Кирилл Богатов, дизайнер разговорных продуктов. Навыки Алисы, цифровые ассистенты, методология и пользовательский опыт.">
-<title>Кирилл Богатов, дизайнер разговорных продуктов</title>
-<script>
-try {
-  const savedTheme = localStorage.getItem("kirill-portfolio-theme");
-  document.documentElement.dataset.theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-} catch {
-  document.documentElement.dataset.theme = "light";
-}
-</script>
-<link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/styles.css?v=notes-37">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кирилл Богатов — дизайнер разговорных продуктов и продуктовый AI-инженер.">
+  <title>Кирилл Богатов — дизайнер разговорных продуктов</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site-nav.js" defer></script>
 </head>
-<body class="stack-page">
-<nav class="site-nav" aria-label="Основная навигация">
-  <a class="brand" href="/">Кирилл Богатов</a>
-  <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить тему"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.0 15.6A8.5 8.5 0 0 1 8.4 4a8.5 8.5 0 1 0 11.6 11.6Z"/></svg></button>
-</nav>
-<div id="stack" aria-live="polite">
-<noscript><p class="noscript">Для стека заметок нужен JavaScript. <a href="/notes/kirill-bogatov.html">Открыть заметки без него</a>.</p></noscript>
-</div>
-<script src="/script.js?v=notes-21"></script>
+<body>
+  <div class="page-layout" id="top">
+    <aside class="sidebar" data-site-nav></aside>
+
+    <main class="content">
+      <header class="home-header" id="home">
+        <div class="home-intro">
+          <h1>Кирилл Богатов</h1>
+          <p class="home-subtitle">Дизайнер разговорных продуктов c шестью годами опыта<br>А с 2026 года — ещё и продуктовый AI-инженер</p>
+          <p class="contact-links" id="contacts">
+            <a href="https://t.me/krl_bogatov" target="_blank" rel="noopener noreferrer">Telegram</a><span>•</span>
+            <a href="mailto:bogatov.ks@gmail.com">Почта</a><span>•</span>
+            <a href="assets/CV_Kirill_Bogatov.pdf" target="_blank" rel="noopener noreferrer">Резюме</a><span></span>
+          </p>
+        </div>
+        <img class="home-portrait" src="assets/kirill-bogatov.png" alt="Портрет Кирилла Богатова" width="240" height="240">
+      </header>
+
+
+
+      <section class="home-projects" aria-label="Проекты">
+        <article class="home-project" id="project-atom">
+          <div class="project-copy">
+            <h2><a href="projects/atom.html">ATOM</a></h2>
+            <span class="tag">Голосовой помощник</span>
+            <p>Управление функциями электромобиля: проложить маршрут, включить музыку, открыть двери, обогреть сиденья и многое другое.</p>
+          </div>
+          <a class="project-image" href="projects/atom.html" aria-label="Подробнее об ATOM"><img src="assets/commercial/atom_1.png" alt="Иллюстрация ATOM с электромобилем" loading="lazy"></a>
+        </article>
+
+        <article class="home-project" id="project-va-spec-maker">
+          <div class="project-copy">
+            <h2><a href="projects/va-spec-maker.html">VA Spec Maker</a></h2>
+            <span class="tag">Веб-сервис</span>
+            <p>Инструмент для описания сценариев цифровых ассистентов и генерации спецификаций на их основе.</p>
+          </div>
+          <a class="project-image" href="projects/va-spec-maker.html" aria-label="Подробнее о VA Spec Maker"><img src="assets/services/va-spec-maker-1.png" alt="Иллюстрация VA Spec Maker" loading="lazy"></a>
+        </article>
+
+        <article class="home-project" id="project-garden">
+          <div class="project-copy">
+            <h2><a href="projects/garden.html">Garden</a></h2>
+            <span class="tag">Веб-сервис</span>
+            <p>Командный центр тимлида: задачи, встречи, планы, быстрые заметки.</p>
+          </div>
+          <a class="project-image" href="projects/garden.html" aria-label="Подробнее о Garden"><img src="assets/services/garden_1.png" alt="Иллюстрация сервиса Garden" loading="lazy"></a>
+        </article>
+
+
+
+        <article class="home-project" id="project-dnevnik-mesh">
+          <div class="project-copy">
+            <h2><a href="projects/dnevnik-mesh.html">Дневник МЭШ</a></h2>
+            <span class="tag">Навык Алисы</span>
+            <p>Полезный навык для умной колонки: домашнее задание, расписание уроков, оценки и ещё 20+ функций.</p>
+          </div>
+          <a class="project-image" href="projects/dnevnik-mesh.html" aria-label="Подробнее о Дневнике МЭШ"><img src="assets/commercial/mech_1.png" alt="Иллюстрация навыка Дневник МЭШ" loading="lazy"></a>
+        </article>
+        <section class="home-skills" aria-labelledby="home-skills-heading">
+          <div class="home-skills-grid">
+          <article class="home-skill" id="project-drawing-ideas">
+            <a class="home-skill-image" href="projects/drawing-ideas.html" aria-label="Подробнее об Идеях для рисования"><img src="assets/skills/drawing_ideas.png" alt="Иллюстрация навыка Идеи для рисования" loading="lazy"></a>
+            <div class="home-skill-copy">
+              <h3><a href="projects/drawing-ideas.html">Идеи для рисования</a></h3>
+              <p>Генератор необычных заданий для ежедневной практики</p>
+            </div>
+          </article>
+
+          <article class="home-skill" id="project-wumpus">
+            <a class="home-skill-image" href="projects/wumpus.html" aria-label="Подробнее об Охоте на Вампуса"><img src="assets/skills/wumpus.png" alt="Иллюстрация игры Охота на Вампуса" loading="lazy"></a>
+            <div class="home-skill-copy">
+              <h3><a href="projects/wumpus.html">Охота на Вампуса</a></h3>
+              <p>Непредсказуемая игра о выслеживании монстра</p>
+            </div>
+          </article>
+
+          <article class="home-skill" id="project-princess-dragon-knight">
+            <a class="home-skill-image" href="projects/princess-dragon-knight.html" aria-label="Подробнее о Принцессе, Драконе и Рыцаре"><img src="assets/skills/princess_dragons_and_knights.png" alt="Иллюстрация игры Принцесса, Дракон, Рыцарь" loading="lazy"></a>
+            <div class="home-skill-copy">
+              <h3><a href="projects/princess-dragon-knight.html">Принцесса, Дракон, Рыцарь</a></h3>
+              <p>Классическая дуэль с нотками актёрской игры</p>
+            </div>
+          </article>
+
+          <article class="home-skill" id="project-dragons-and-lotos">
+            <a class="home-skill-image" href="projects/dragons-and-lotos.html" aria-label="Подробнее о Драконах и лотосах"><img src="assets/skills/dragons_and_lotos.png" alt="Иллюстрация игры Драконы и лотосы" loading="lazy"></a>
+            <div class="home-skill-copy">
+              <h3><a href="projects/dragons-and-lotos.html">Драконы и лотосы</a></h3>
+              <p>Логическая игра про разгадывание слов и чисел</p>
+            </div>
+          </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="home-competencies" aria-labelledby="competencies-title">
+        <div class="competencies-heading">
+          <h2 id="competencies-title">Компетенции</h2>
+        </div>
+        <div class="competencies-grid">
+          <article class="competency-card">
+            <h3>Conversational Design 💬 </h3>
+			<p>Беру на себя всё, что связано с дизайном диалога: сценарии, NLU, ответы ассистента. Проектирую чат-ботов и навыки для колонок, пишу спецификации для разработчиков, провожу UX-исследования.</p>
+            <div class="competency-tag-group">
+              <h4>Проекты</h4>
+              <ul class="competency-tags" aria-label="Проекты">
+                <li>Чат-боты</li><li>Голосовые помощники</li><li>Навыки Алисы</li>
+              </ul>
+            </div>
+            <div class="competency-tag-group">
+              <h4>Задачи</h4>
+              <ul class="competency-tags" aria-label="Задачи">
+                <li>Проектирование сценариев</li><li>Обучение NLU</li><li>UX-исследования</li><li>Tone of Voice</li><li>Аудит логов</li><li>Разметка TTS</li><li>E2E-проектирование (low-code)</li>
+              </ul>
+            </div>
+			<div class="competency-tag-group">
+              <h4>Инструменты</h4>
+              <ul class="competency-tags" aria-label="Инструменты">
+				<li>JAICP</li><li>Aimylogic</li><li>RASA</li><li>FigJam</li><li>CJM</li>
+              </ul>
+            </div>
+          </article>
+          <article class="competency-card">
+            <h3>AI Engineering 🤖</h3>
+            <p>Разрабатываю решения на базе LLM. Могу собрать ассистента, научить его работать с базой знаний и проконтролировать качество генерации.</p>		
+            <div class="competency-tag-group">
+              <h4>Проекты</h4>
+              <ul class="competency-tags" aria-label="Проекты">
+                <li>LLM-ассистенты</li><li>RAG</li><li>AI-агенты</li>
+              </ul>
+            </div>
+            <div class="competency-tag-group">
+              <h4>Задачи</h4>
+              <ul class="competency-tags" aria-label="Задачи">
+				<li>Prompt engineering</li><li>Fine-tuning</li><li>AI evals</li><li>RAG</li>
+              </ul>
+            </div>
+			<div class="competency-tag-group">
+              <h4>Инструменты</h4>
+              <ul class="competency-tags" aria-label="Инструменты">
+                <li>LangChain</li><li>Qdrant</li><li>Ollama</li>
+              </ul>
+            </div>
+          </article>
+			<article class="competency-card">
+            <h3>IT-кентавр 🦄</h3>
+            <p>Проектирую сервисы E2E: собираю требования, ставлю задачи AI, тестирую результат.</p>			
+            <p>Придерживаюсь Spec-Driven подхода.</p>			            
+			<div class="competency-tag-group">
+              <h4>Проекты</h4>
+              <ul class="competency-tags" aria-label="Проекты">
+                <li>Веб-сервисы</li>
+              </ul>
+            </div>
+            <div class="competency-tag-group">
+              <h4>Задачи</h4>
+              <ul class="competency-tags" aria-label="Задачи">
+				<li>Предпроектная аналитика</li><li>Прототипирование</li><li>Вайбкодинг</li><li>Тестирование</li>
+              </ul>
+            </div>
+				<div class="competency-tag-group">
+              <h4>Инструменты</h4>
+              <ul class="competency-tags" aria-label="Инструменты">
+                <li>Claude Code</li><li>Codex</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+
+
+
+    </main>
+  </div>
 </body>
 </html>
+
+
+
+
+
+
+
+
