@@ -51,6 +51,7 @@
     ] },
     { heading: "Цифровые ассистенты", links: [
       { label: "ATOM", file: "atom.html" },
+      { label: "Fleeca Bank (RAG)", file: "fleeca-bank-rag.html" },
     ] },
     { heading: "Навыки Алисы", links: [
       { label: "Дневник МЭШ", file: "dnevnik-mesh.html" },
@@ -90,4 +91,18 @@
   });
 
   mount.replaceChildren(nav, themeToggle);
+
+  const flowLink = document.querySelector(".fleeca-flow-link");
+  const flowLightbox = document.querySelector(".fleeca-lightbox");
+  if (flowLink && flowLightbox) {
+    const closeButton = flowLightbox.querySelector(".fleeca-lightbox-close");
+    flowLink.addEventListener("click", (event) => {
+      event.preventDefault();
+      flowLightbox.showModal();
+    });
+    closeButton?.addEventListener("click", () => flowLightbox.close());
+    flowLightbox.addEventListener("click", (event) => {
+      if (event.target === flowLightbox) flowLightbox.close();
+    });
+  }
 })();
