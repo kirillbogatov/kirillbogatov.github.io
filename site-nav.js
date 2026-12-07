@@ -93,17 +93,17 @@
 
   mount.replaceChildren(nav, themeToggle);
 
-  const flowLink = document.querySelector(".fleeca-flow-link");
-  const flowLightbox = document.querySelector(".fleeca-lightbox");
-  if (flowLink && flowLightbox) {
-    const closeButton = flowLightbox.querySelector(".fleeca-lightbox-close");
-    flowLink.addEventListener("click", (event) => {
+  document.querySelectorAll(".image-lightbox-trigger[aria-controls]").forEach((trigger) => {
+    const lightbox = document.getElementById(trigger.getAttribute("aria-controls"));
+    if (typeof lightbox?.showModal !== "function") return;
+
+    trigger.addEventListener("click", (event) => {
       event.preventDefault();
-      flowLightbox.showModal();
+      lightbox.showModal();
     });
-    closeButton?.addEventListener("click", () => flowLightbox.close());
-    flowLightbox.addEventListener("click", (event) => {
-      if (event.target === flowLightbox) flowLightbox.close();
+    lightbox.querySelector(".image-lightbox-close")?.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
     });
-  }
+  });
 })();
