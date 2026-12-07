@@ -208,9 +208,11 @@ h1, h2, h3 { color: var(--heading); font-weight: 700; line-height: 1.1; }
 .tag { display: inline-block; margin: 0 0 15px; padding: 3px 7px; border-radius: 4px; background: var(--tag-bg); color: var(--tag-text); font-size: 12px; font-weight: 600; line-height: 1.42857143; }
 .project-copy p { max-width: 100%; margin: 0 0 20px; font-size: 18px; line-height: 1.42857143; overflow-wrap: anywhere; }
 .project-more { display: inline-block; max-width: 100%; font-size: 18px; font-weight: 400; line-height: 1.42857143; overflow-wrap: anywhere; }
-.project-image { display: flex; width: 100%; height: 240px; align-items: center; justify-content: center; overflow: hidden; text-decoration: none; }
+.project-image { --project-image-height: 240px; display: flex; width: 100%; height: var(--project-image-height); align-items: center; justify-content: center; overflow: hidden; text-decoration: none; }
 .project-image img { width: 100%; height: 100%; object-fit: contain; object-position: center; }
 #project-dnevnik-mesh .project-image img { filter: hue-rotate(-11deg); }
+
+#project-city-assistant .project-image img { width: 90%; height: 90%; }
 
 .project-header { padding: 2px 0 36px; border-bottom: 1px solid var(--line); }
 .project-header h1 { margin-bottom: 19px; }
@@ -386,7 +388,7 @@ h1, h2, h3 { color: var(--heading); font-weight: 700; line-height: 1.1; }
   .project-copy h2 { font-size: 26px; }
   .project-copy p { margin-bottom: 15px; font-size: 16px; }
   .project-more { font-size: 16px; }
-  .project-image { height: 200px; }
+  .project-image { --project-image-height: 200px; }
   .project-header { padding-bottom: 28px; }
   .project-lead { font-size: 18px; }
   .project-meta { grid-template-columns: minmax(0, 1fr); row-gap: 16px; padding: 22px 0; }
