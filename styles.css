@@ -90,9 +90,11 @@ img { display: block; max-width: 100%; height: auto; }
   position: fixed;
   top: 54px;
   width: var(--sidebar-width);
+  height: calc(100vh - 54px);
   align-self: start;
-  min-height: calc(100vh - 54px);
+  overflow-y: auto;
   padding-right: 16px;
+  padding-bottom: 6px;
   border-right: 1px solid var(--line);
 }
 .site-nav { display: flex; width: 100%; flex-direction: column; gap: 36px; }
@@ -338,7 +340,8 @@ h1, h2, h3 { color: var(--heading); font-weight: 700; line-height: 1.1; }
   .sidebar {
     position: static;
     width: 100%;
-    min-height: 0;
+    height: auto;
+    overflow: visible;
     margin-bottom: 42px;
     padding-right: 0;
     padding-bottom: 20px;

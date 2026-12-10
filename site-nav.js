@@ -51,8 +51,10 @@
     ] },
     { heading: "Цифровые ассистенты", links: [
       { label: "ATOM", file: "atom.html" },
-      { label: "Fleeca Bank (RAG)", file: "fleeca-bank-rag.html" },
       { label: "Городской помощник", file: "city-assistant.html" },
+    ] },
+    { heading: "RAG", links: [
+      { label: "Fleeca Bank", file: "fleeca-bank-rag.html" },
     ] },
     { heading: "Навыки Алисы", links: [
       { label: "Дневник МЭШ", file: "dnevnik-mesh.html" },
