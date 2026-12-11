@@ -6,7 +6,7 @@
   --heading: #111;
   --text: #333;
   --muted: #666;
-  --nav-group-heading: #555;
+  --nav-group-heading: #474747;
   --link: #337ab7;
   --link-hover: #23527c;
   --line: #eee;
@@ -30,7 +30,7 @@
   --heading: #f4f6fb;
   --text: #d3dae5;
   --muted: #9da9b8;
-  --nav-group-heading: #8995a5;
+  --nav-group-heading: #9ca9ba;
   --link: #70aaff;
   --link-hover: #a3c8ff;
   --line: #263243;
@@ -231,14 +231,21 @@ h1, h2, h3 { color: var(--heading); font-weight: 700; line-height: 1.1; }
 .project-section p { margin: 0 0 14px; color: var(--text); font-size: 16px; line-height: 1.65; }
 .project-section ul { margin: 0 0 14px; padding-left: 21px; }
 .project-section li { margin: 0 0 6px; font-size: 16px; line-height: 1.65; }
-.retrieval-comparison { max-width: 100%; margin: 20px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; -webkit-overflow-scrolling: touch; }
-.retrieval-comparison:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
-.retrieval-comparison table { width: 100%; min-width: 940px; border-collapse: collapse; font-size: 14px; line-height: 1.45; text-align: left; }
-.retrieval-comparison th, .retrieval-comparison td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.retrieval-comparison thead th { background: var(--tag-bg); font-weight: 600; }
-.retrieval-comparison tbody th { min-width: 210px; font-weight: 600; }
-.retrieval-comparison tbody td { white-space: nowrap; }
-.retrieval-comparison tbody tr:last-child th, .retrieval-comparison tbody tr:last-child td { border-bottom: 0; }
+.evaluation-table { max-width: 100%; margin: 20px 0; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; -webkit-overflow-scrolling: touch; }
+.evaluation-table:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+.evaluation-table table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: clamp(12px, 3.6vw, 14px); line-height: 1.45; text-align: left; }
+.evaluation-table th, .evaluation-table td { padding: 9px clamp(5px, 1.25vw, 10px); border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: anywhere; }
+.evaluation-table thead th { background: var(--tag-bg); font-weight: 600; }
+.evaluation-table tbody tr:last-child th, .evaluation-table tbody tr:last-child td { border-bottom: 0; }
+.retrieval-comparison thead th:first-child { width: 22%; }
+.retrieval-comparison tbody th { font-weight: 600; }
+.generation-evaluation { max-width: 600px; }
+.generation-evaluation thead th:last-child { width: 30%; }
+.generation-evaluation tbody th { font-weight: 400; }
+@media (min-width: 680px) {
+  .retrieval-comparison thead th:first-child { width: 140px; }
+  .generation-evaluation thead th:last-child { width: 150px; }
+}
 .retrieval-report { margin: 18px 0 4px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 10px; }
 .retrieval-report > summary { color: var(--link); cursor: pointer; font-weight: 600; }
 .retrieval-report > summary:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
