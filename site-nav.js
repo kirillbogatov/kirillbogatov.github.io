@@ -45,16 +45,16 @@
   const projectTarget = (file) => isProjectPage ? file : `projects/${file}`;
   const groups = [
     { heading: "MAIN", home: true, links: [{ label: "Главная", home: true }] },
-    { heading: "Веб-сервисы", links: [
-      { label: "Garden", file: "garden.html" },
-      { label: "VA Spec Maker", file: "va-spec-maker.html" },
-    ] },
     { heading: "Цифровые ассистенты", links: [
       { label: "ATOM", file: "atom.html" },
       { label: "Городской помощник", file: "city-assistant.html" },
     ] },
     { heading: "RAG", links: [
       { label: "Fleeca Bank", file: "fleeca-bank-rag.html" },
+    ] },
+    { heading: "Веб-сервисы", links: [
+      { label: "Garden", file: "garden.html" },
+      { label: "VA Spec Maker", file: "va-spec-maker.html" },
     ] },
     { heading: "Навыки Алисы", links: [
       { label: "Дневник МЭШ", file: "dnevnik-mesh.html" },

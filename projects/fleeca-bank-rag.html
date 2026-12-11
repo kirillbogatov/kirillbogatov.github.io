@@ -48,18 +48,28 @@
 		<p>Ассистент передаёт серверу до 8 предыдущих вопросов, что позволяет ему удерживать контекст и отвечать на неполные вопросы вроде «А на год?». Если запрос неоднозначен изначально (например, «Как погасить досрочно» первым сообщением в чате), ассистент просит пользователя уточнить детали.<p>
 		<p>Если пользователь просит рассчитать что-либо, то вместо генерации ответа ассистент присылает виджет-калькулятор.</p>
 
-		<p><strong>Технические детали:</strong></p>
-		<ul>
-        <li><strong>Корпус:</strong> 28 Markdown-статей, YAML-метаданные, 97 чанков</li>
-        <li><strong>Эмбеддинг:</strong> BGE-M3</li>
-        <li><strong>Векторная БД:</strong> SQLite</li>
-        <li><strong>Поиск:</strong> </li>
-         		<ul>
-              <li><strong>Live-демо:</strong> лексический BM25 + словарь синонимов</li>
-              <li><strong>Локальная версия:</strong> гибрид (BM25 + BGE-M3 с RRF) + реранкер BAAI CrossEncoder (на GPU)</li>              
-            </ul> 
-        <li><strong>Генерация:</strong> Qwen 3.8-flash </li>
-        </ul>
+        <h3 id="technical-details">Технические детали</h3>
+        <div class="evaluation-table technical-details">
+          <table aria-labelledby="technical-details">
+            <thead>
+              <tr>
+                <th scope="col">Параметр</th>
+                <th scope="col">Описание</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Корпус</th><td>28 Markdown-статей, YAML-метаданные, 97 чанков</td></tr>
+              <tr><th scope="row">Эмбеддинг</th><td>BGE-M3</td></tr>
+              <tr><th scope="row">Векторная БД</th><td>SQLite</td></tr>
+              <tr><th scope="row">Поиск в Live-демо</th><td>Лексический BM25 + словарь синонимов</td></tr>
+              <tr>
+                <th scope="row">Поиск в локальной версии</th>
+                <td>Гибрид (BM25 + BGE-M3 с RRF) + реранкер BAAI CrossEncoder (на GPU)</td>
+              </tr>
+              <tr><th scope="row">Генерация</th><td>Qwen 3.8-flash</td></tr>
+            </tbody>
+          </table>
+        </div>
 	  </section>
 
 	  <section class="project-section">
