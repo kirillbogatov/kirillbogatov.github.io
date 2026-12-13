@@ -45,7 +45,7 @@
           <img src="../assets/services/fleeca-langflow.png" data-dark-src="../assets/services/fleeca-langflow_dark.svg" alt="Схема проекта в Langflow">
         </dialog>
         </div>
-		<p>Ассистент передаёт серверу до 8 предыдущих вопросов, что позволяет ему удерживать контекст и отвечать на неполные вопросы вроде «А на год?». Если запрос неоднозначен изначально (например, «Как погасить досрочно» первым сообщением в чате), ассистент просит пользователя уточнить детали.<p>
+		<p>Ассистент передаёт серверу до 8 предыдущих вопросов, что позволяет ему удерживать контекст и отвечать на неполные вопросы вроде «А на год?». Если запрос неоднозначен изначально (например, «Как погасить досрочно» первым сообщением в чате), ассистент просит пользователя уточнить детали.</p>
 		<p>Если пользователь просит рассчитать что-либо, то вместо генерации ответа ассистент присылает виджет-калькулятор.</p>
 
         <h3 id="technical-details">Технические детали</h3>
@@ -75,35 +75,63 @@
 	  <section class="project-section">
         <h2>Оценка поиска</h2>
         <p>Поиск оценивался по Golden Set из 82 сценариев (65 с источниками + 17 негативных). Сценарии включают ответы по базе, проверку перефразировок, нескольких источников, запросов не по базе и попыток внедрить инструкции.</p>	
-		<p> Результаты: <p> 
+		<p>Результаты:</p>
         <div class="evaluation-table retrieval-comparison" role="region" aria-label="Сравнение качества поисковых профилей" tabindex="0">
           <table>
             <thead>
               <tr>
-                <th scope="col">Параметр</th>
-                <th scope="col">Lexical</th>
-                <th scope="col">Hybrid</th>
-                <th scope="col">Hybrid + Reranker</th>
+                <th scope="col">Уровень</th>
+                <th scope="col">Лексический</th>
+                <th scope="col">Гибридный</th>
+                <th scope="col">Гибридный + GPU-реранкер</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <th scope="row">Поиск нужного документа</th>
-                <td><code>Recall = 1.0</code><br><code>MRR = 0.928</code></td>
-                <td><code>Recall = 1.0</code><br><code>MRR = 0.931</code></td>
-                <td><code>Recall = 0.983</code><br><code>MRR = 0.939</code></td>
+                <th scope="row">Документы</th>
+                <td><code>Precision@5 = 0,215</code><br><code>Recall@5 = 1,000</code><br><code>F1@5 = 0,352</code></td>
+                <td><code>Precision@5 = 0,215</code><br><code>Recall@5 = 1,000</code><br><code>F1@5 = 0,352</code></td>
+                <td><code>Precision@5 = 0,209</code><br><code>Recall@5 = 0,969</code><br><code>F1@5 = 0,341</code></td>
               </tr>
               <tr>
-                <th scope="row">Точность по разделам</th>
-                <td><code>Recall = 0.788</code><br><code>MRR = 0.621</code></td>
-                <td><code>Recall = 0.841</code><br><code>MRR = 0.712</code></td>
-                <td><code>Recall = 0.902</code><br><code>MRR = 0.795</code></td>
+                <th scope="row">Разделы</th>
+                <td><code>Precision@5 = 0,212</code><br><code>Recall@5 = 0,833</code><br><code>F1@5 = 0,324</code></td>
+                <td><code>Precision@5 = 0,212</code><br><code>Recall@5 = 0,750</code><br><code>F1@5 = 0,313</code></td>
+                <td><code>Precision@5 = 0,259</code><br><code>Recall@5 = 0,966</code><br><code>F1@5 = 0,391</code></td>
               </tr>
               <tr>
                 <th scope="row">Задержка, мс</th>
                 <td><code>p50 = 2.56</code><br><code>p95 = 6.40</code></td>
                 <td><code>p50 = 134</code><br><code>p95 = 253</code></td>
                 <td><code>p50 = 735.76</code><br><code>p95 = 1053.59</code></td>                
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Невысокий F1@5 связан с тем, что у 60 из 65 вопросов отмечен только один релевантный документ, а Precision@5 учитывает все пять позиций. Поэтому даже при найденном источнике Precision@5 для такого вопроса не превышает 0,2.</p>
+        <p>Для сравнения — результатами при k = 1:</p>
+        <div class="evaluation-table retrieval-comparison" role="region" aria-label="Сравнение качества поиска на первой позиции" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Уровень</th>
+                <th scope="col">Лексический</th>
+                <th scope="col">Гибридный</th>
+                <th scope="col">Гибридный + GPU-реранкер</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Документы</th>
+                <td><code>Precision@1 = 0,938</code><br><code>Recall@1 = 0,900</code><br><code>F1@1 = 0,913</code></td>
+                <td><code>Precision@1 = 0,923</code><br><code>Recall@1 = 0,885</code><br><code>F1@1 = 0,897</code></td>
+                <td><code>Precision@1 = 0,877</code><br><code>Recall@1 = 0,854</code><br><code>F1@1 = 0,862</code></td>
+              </tr>
+              <tr>
+                <th scope="row">Разделы</th>
+                <td><code>Precision@1 = 0,706</code><br><code>Recall@1 = 0,564</code><br><code>F1@1 = 0,602</code></td>
+                <td><code>Precision@1 = 0,588</code><br><code>Recall@1 = 0,559</code><br><code>F1@1 = 0,569</code></td>
+                <td><code>Precision@1 = 0,647</code><br><code>Recall@1 = 0,647</code><br><code>F1@1 = 0,647</code></td>
               </tr>
             </tbody>
           </table>
@@ -117,7 +145,7 @@
 			<li><strong>Инструмент:</strong> TruLens</li>
 			<li><strong>Судья:</strong> GPT6.2 Sol</li>
 		</ul>		
-    <p> Результаты: <p> 
+    <p>Результаты:</p>
     <div class="evaluation-table generation-evaluation" role="region" aria-label="Результаты оценки генерации" tabindex="0">
           <table>
             <thead>
