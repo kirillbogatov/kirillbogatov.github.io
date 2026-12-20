@@ -44,7 +44,10 @@
   const homeTarget = isProjectPage ? "../index.html#top" : "#top";
   const projectTarget = (file) => isProjectPage ? file : `projects/${file}`;
   const groups = [
-    { heading: "MAIN", home: true, links: [{ label: "Главная", home: true }] },
+    { heading: "MAIN", home: true, links: [
+      { label: "Главная", home: true },
+      { label: "Компетенции", anchor: "competencies" },
+    ] },
     { heading: "Цифровые ассистенты", links: [
       { label: "ATOM", file: "atom.html" },
       { label: "Городской помощник", file: "city-assistant.html" },
@@ -81,7 +84,11 @@
     group.links.forEach((item) => {
       const link = document.createElement("a");
       link.className = "nav-link";
-      link.href = item.home ? homeTarget : projectTarget(item.file);
+      link.href = item.home
+        ? homeTarget
+        : item.anchor
+          ? `${isProjectPage ? "../index.html" : ""}#${item.anchor}`
+          : projectTarget(item.file);
       link.textContent = item.label;
       const active = item.home ? !isProjectPage : currentFile === item.file;
       if (active) {
